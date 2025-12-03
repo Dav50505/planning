@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PermitFlow
+
+**Permit Submittal Automation Platform for the Sacramento Region**
+
+PermitFlow automates the permit submittal process for residential new builds and ADUs (Accessory Dwelling Units) across multiple jurisdictions in the Sacramento, California region.
+
+![PermitFlow Dashboard](./docs/dashboard-preview.png)
+
+## Features
+
+- 🏗️ **Smart Requirements** - Auto-generated checklists based on jurisdiction + project type
+- 📄 **AI Document Classification** - Automatically identify and categorize uploaded plans
+- 📦 **One-Click Compilation** - Generate jurisdiction-ready submittal packages
+- 🚀 **Portal Automation** - Submit applications directly to city/county portals
+- 💬 **Comment Translation** - AI-powered plain English translations of plan review comments
+- 📊 **Project Dashboard** - Track all projects across multiple jurisdictions
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: Supabase (PostgreSQL)
+- **Auth**: Supabase Auth
+- **Storage**: Supabase Storage
+- **Payments**: Stripe
+- **AI**: OpenAI GPT-4
+- **Automation**: Playwright (portal submissions)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+
+- npm or yarn
+- Supabase account
+- OpenAI API key
+- Stripe account (for payments)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/permitflow.git
+   cd permitflow
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in your API keys and configuration values.
+
+4. **Set up Supabase**
+   
+   Create a new Supabase project and run the migrations:
+   ```bash
+   # Install Supabase CLI
+   npm install -g supabase
+   
+   # Link to your project
+   supabase link --project-ref your-project-ref
+   
+   # Run migrations
+   supabase db push
+   ```
+
+5. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Project Structure
+
+```
+permitflow/
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── (auth)/            # Authentication pages
+│   │   ├── api/               # API routes
+│   │   ├── projects/          # Project management pages
+│   │   └── ...
+│   ├── components/            # React components
+│   │   ├── ui/               # Reusable UI components
+│   │   ├── layout/           # Layout components
+│   │   ├── documents/        # Document-related components
+│   │   └── ...
+│   ├── lib/                   # Utility functions & config
+│   │   └── supabase/         # Supabase client setup
+│   ├── stores/               # Zustand state management
+│   ├── types/                # TypeScript type definitions
+│   └── hooks/                # Custom React hooks
+├── supabase/
+│   └── migrations/           # Database migrations
+├── public/                   # Static assets
+└── ...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Supported Jurisdictions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Currently Supported (v1)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- City of Sacramento
+- Sacramento County (unincorporated)
+- City of Elk Grove
+- City of Roseville
+- City of Folsom
+- City of Citrus Heights
+- City of Rancho Cordova
+- City of Rocklin
+- Town of Loomis
+- City of Placerville
+- Placer County (unincorporated)
+- And more...
 
-## Learn More
+### Project Types
 
-To learn more about Next.js, take a look at the following resources:
+- Detached ADUs
+- Attached ADUs / JADUs
+- New Single-Family Residences
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [API.md](./docs/API.md) for detailed API documentation.
 
-## Deploy on Vercel
+## Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+
+## Support
+
+- 📧 Email: support@permitflow.com
+- 📖 Documentation: [docs.permitflow.com](https://docs.permitflow.com)
+- 💬 Discord: [Join our community](https://discord.gg/permitflow)
+
+---
+
+Built with ❤️ for the Sacramento design community
